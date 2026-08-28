@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شراء كرت أونلاين - شبكة تواصل نت</title>
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary: #64748b;
+            --secondary-hover: #475569;
+            --success: #10b981;
+            --success-hover: #059669;
+            --bg-body: #f1f5f9;
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-radius: 16px;
+            --input-bg: #f8fafc;
+            --input-border: #e2e8f0;
+            --card-border: #cbd5e1;
+            --item-bg: #ffffff;
+            --item-border: #dcfce7;
+            --copy-bg: #f8fafc;
+        }
+
+        body.dark-mode {
+            --bg-body: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --input-bg: #334155;
+            --input-border: #475569;
+            --card-border: #334155;
+            --item-bg: #0f172a;
+            --item-border: #166534;
+            --copy-bg: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: Tahoma, Arial, sans-serif;
+            transition: background-color 0.25s ease-in-out,
+                        color 0.25s ease-in-out,
+                        border-color 0.25s ease-in-out;
+        }
+
+        body {
+            background: var(--bg-body);
+            margin: 0;
+            padding: 15px 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            direction: rtl;
+            position: relative;
+        }
+
+        .theme-toggle-btn {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            width: 36px;
+            height: 36px;
+            flex: none;
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+            padding: 0;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle-btn:hover {
+            transform: scale(1.08);
+            background: var(--input-bg);
+        }
+
+        .card {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 460px;
+            padding: 22px 18px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08),
+                        0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+        }
+
+        .header-container {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .header-title {
+            color: var(--primary);
+            margin: 0;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .accounts-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-right: 4px solid var(--success);
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            margin-bottom: 14px;
+            color: #166534;
+        }
+
+        body.dark-mode .accounts-box {
+            background: #064e3b;
+            border-color: #047857;
+            color: #ecfdf5;
+        }
+
+        .accounts-box strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #14532d;
+        }
+
+        body.dark-mode .accounts-box strong {
+            color: #a7f3d0;
+        }
+
+        .account-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .account-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--item-bg);
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--item-border);
+            gap: 8px;
+        }
+
+        .account-name {
+            font-weight: 700;
+            color: var(--text-main);
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .copy-box {
+            background: var(--copy-bg);
+            border: 1.5px dashed #10b981;
+            color: var(--text-main);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            user-select: all;
+            direction: ltr;
+            letter-spacing: 0.5px;
+        }
+
+        .copy-box:hover {
+            background: #ecfdf5;
+            border-color: #059669;
+        }
+
+        body.dark-mode .copy-box:hover {
+            background: #065f46;
+        }
+
+        .copy-icon {
+            font-size: 11px;
+            color: var(--success);
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+        }
+
+        .note {
+            color: #991b1b;
+            font-size: 12.5px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 8px 10px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        body.dark-mode .note {
+            background: #451a03;
+            color: #fca5a5;
+            border-color: #7f1d1d;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--text-main);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid var(--input-border);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 13.5px;
+            background-color: var(--input-bg);
+            color: var(--text-main);
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+            background-color: var(--card-bg);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .sub-note-red {
+            color: #dc2626;
+            font-size: 11.5px;
+            font-weight: 700;
+            margin-top: 5px;
+            display: block;
+            line-height: 1.4;
+        }
+
+        body.dark-mode .sub-note-red {
+            color: #f87171;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        button {
+            flex: 1;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        button:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-check {
+            background: var(--secondary);
+            box-shadow: 0 4px 6px -1px rgba(100, 116, 139, 0.2);
+        }
+
+        .btn-check:hover {
+            background: var(--secondary-hover);
+        }
+
+        button:disabled {
+            background: #cbd5e1 !important;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        body.dark-mode button:disabled {
+            background: #475569 !important;
+        }
+
+        .result-box {
+            display: none;
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 700;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success {
+            background: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        body.dark-mode .success {
+            background: #064e3b;
+            color: #a7f3d0;
+            border-color: #047857;
+        }
+
+        .error {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        body.dark-mode .error {
+            background: #7f1d1d;
+            color: #fecaca;
+            border-color: #991b1b;
+        }
+
+        .pin-code {
+            font-size: 20px;
+            color: var(--primary);
+            letter-spacing: 2px;
+            margin: 10px 0;
+            background: var(--card-bg);
+            padding: 8px;
+            border: 2px dashed var(--primary);
+            border-radius: 8px;
+            display: block;
+            word-break: break-all;
+            font-family: monospace;
+            font-weight: 800;
+        }
+
+        .purchase-date {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .info-line {
+            font-size: 12.5px;
+            margin: 5px 0;
+            line-height: 1.6;
+        }
+
+        .info-line strong {
+            font-weight: 800;
+        }
+
+        .copy-btn {
+            background: var(--success);
+            color: white;
+            border: none;
+            margin-top: 10px;
+            padding: 8px 14px;
+            font-size: 12.5px;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2);
+            width: 100%;
+        }
+
+        .copy-btn:hover {
+            background: var(--success-hover);
+        }
+
+        @media (max-width: 480px) {
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .account-item {
+                padding: 5px 8px;
+            }
+
+            .copy-box {
+                font-size: 12.5px;
+                padding: 3px 8px;
+            }
+
+            .theme-toggle-btn {
+                top: 8px;
+                left: 8px;
+                width: 32px;
+                height: 32px;
+                font-size: 14px;
+            }
+        }
+
+        .footer-disclaimer {
+            margin-top: 20px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--card-border);
+            text-align: center;
+            font-size: 10px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+
+<button
+    type="button"
+    class="theme-toggle-btn"
+    onclick="toggleTheme()"
+    id="themeBtn"
+    title="تبديل الوضع"
+>
+    <span id="themeIcon">🌙</span>
+</button>
+
+<div class="card">
+
+    <div class="header-container">
+        <h2 class="header-title">شراء كرت أونلاين من شبكة تواصل</h2>
+    </div>
+
+    <div class="accounts-box">
+        <strong>حساباتنا للإيداع (اضغط للنسخ):</strong>
+
+        <div class="account-list">
+
+            <div class="account-item">
+                <span class="account-name">شركة العمقي:</span>
+
+                <div
+                    class="copy-box"
+                    onclick="copyToClipboard('254192893', 'شركة العمقي')"
+                    title="اضغط للنسخ"
+                >
+                    <span>254192893</span>
+                    <span class="copy-icon">[copy]</span>
+                </div>
+            </div>
+
+            <div class="account-item">
+                <span class="account-name">شركة البسيري:</span>
+
+                <div
+                    class="copy-box"
+                    onclick="copyToClipboard('123456789', 'شركة البسيري')"
+                    title="اضغط للنسخ"
+                >
+                    <span>قريباً</span>
+                    <span class="copy-icon">[copy]</span>
+                </div>
+            </div>
+
+            <div class="account-item">
+                <span class="account-name">بنك حضرموت:</span>
+
+                <div
+                    class="copy-box"
+                    onclick="copyToClipboard('1234567890', 'بنك حضرموت')"
+                    title="اضغط للنسخ"
+                >
+                    <span>قريباً</span>
+                    <span class="copy-icon">[copy]</span>
+                </div>
+            </div>
+
+            <div class="account-item">
+                <span class="account-name">بنك الكريمي:</span>
+
+                <div
+                    class="copy-box"
+                    onclick="copyToClipboard('1234567890', 'بنك الكريمي')"
+                    title="اضغط للنسخ"
+                >
+                    <span>قريباً</span>
+                    <span class="copy-icon">[copy]</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="note">
+        ملاحظة هامة: يرجى كتابة رقم هاتفك في خانة البيان/الملاحظات عند الإيداع.
+        <br>
+        ملاحظة هامة: يجب إيداع مبلغ كرت واحد فقط في كل طلب.
+    </div>
+
+    <form
+        id="buyForm"
+        onsubmit="event.preventDefault(); processOrder();"
+    >
+
+        <div class="form-group">
+
+            <label for="category">
+                اختر فئة الكرت:
+            </label>
+
+            <select id="category" required>
+                <option value="500">كرت 500 ريال</option>
+                <option value="1000">كرت 1000 ريال</option>
+                <option value="2000">كرت 2000 ريال</option>
+                <option value="5000">كرت 5000 ريال</option>
+                <option value="10000">كرت 10000 ريال</option>
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="refNumber">
+                رقم عملية الإيداع:
+            </label>
+
+            <input
+                type="text"
+                id="refNumber"
+                placeholder="أدخل رقم العملية كما يظهر في إشعار العمقي"
+                required
+                inputmode="numeric"
+                autocomplete="off"
+            >
+
+            <span class="sub-note-red">
+                * يجب إدخال رقم العملية الموجود في إشعار العمقي بشكل صحيح.
+            </span>
+
+        </div>
+
+        <div class="btn-group">
+
+            <button
+                type="submit"
+                id="submitBtn"
+            >
+                استلام الكرت
+            </button>
+
+            <button
+                type="button"
+                id="checkBtn"
+                class="btn-check"
+                onclick="checkLastCard()"
+            >
+                الاستعلام عن عملية إيداع
+            </button>
+
+        </div>
+
+    </form>
+
+    <div
+        id="result"
+        class="result-box"
+    ></div>
+
+    <div class="footer-disclaimer">
+        جميع الحقوق محفوظة لشبكة <strong>تواصل نت</strong> &copy;.<br>
+
+        تنبيه: الخدمة مؤتمتة وتعتمد على صحة البيانات المدخلة،
+        والشبكة غير مسؤولة عن أي تحويلات خاطئة أو بيانات غير مطابقة
+        للإشعار.
+
+        <br>
+
+        للتواصل عبر الواتس اب 779074000
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   رابط Apps Script
+   ===================================================== */
+
+var webAppUrl = "/api/buy";
+
+
+/* =====================================================
+   الوضع الليلي
+   ===================================================== */
+
+function toggleTheme() {
+
+    document.body.classList.toggle('dark-mode');
+
+    var isDark =
+        document.body.classList.contains('dark-mode');
+
+    document.getElementById('themeIcon').innerText =
+        isDark ? '☀️' : '🌙';
+}
+
+
+/* =====================================================
+   نسخ رقم الحساب
+   ===================================================== */
+
+function copyToClipboard(text, name) {
+
+    navigator.clipboard.writeText(text).then(function() {
+
+        alert(
+            'تم نسخ رقم حساب ' +
+            name +
+            ' بنجاح: ' +
+            text
+        );
+
+    }, function(err) {
+
+        alert(
+            'تعذر النسخ التلقائي: ' +
+            text
+        );
+
+    });
+}
+
+
+/* =====================================================
+   شراء كرت
+   ===================================================== */
+
+function processOrder() {
+
+    var ref =
+        document.getElementById('refNumber').value.trim();
+
+    var cat =
+        document.getElementById('category').value;
+
+    var resultDiv =
+        document.getElementById('result');
+
+
+    if (!ref) {
+
+        alert(
+            'يرجى إدخال رقم عملية الإيداع.'
+        );
+
+        return;
+    }
+
+
+    resultDiv.style.display = 'block';
+
+    resultDiv.className =
+        'result-box';
+
+    resultDiv.innerHTML =
+        'جاري التحقق من عملية الإيداع...';
+
+    setButtonsDisabled(true);
+
+
+    fetch(webAppUrl, {
+
+        method: 'POST',
+
+        headers: {
+            'Content-Type':
+                'application/x-www-form-urlencoded'
+        },
+
+        body:
+            'refNumber=' +
+            encodeURIComponent(ref) +
+            '&category=' +
+            encodeURIComponent(cat)
+
+    })
+
+    .then(function(response) {
+
+        return response.json();
+
+    })
+
+    .then(function(data) {
+
+        setButtonsDisabled(false);
+
+
+        if (data.success) {
+
+            var dateInfo =
+                data.date
+                    ? '<div class="purchase-date">' +
+                      'تاريخ الاستلام: ' +
+                      escapeHtml(data.date) +
+                      '</div>'
+                    : '';
+
+
+            resultDiv.className =
+                'result-box success';
+
+
+            resultDiv.innerHTML =
+                '<div class="info-line">' +
+                '<strong>تم التحقق من عملية الإيداع بنجاح.</strong>' +
+                '</div>' +
+
+                '<div class="info-line">' +
+                'رقم العملية: ' +
+                '<strong>' +
+                escapeHtml(data.operation || ref) +
+                '</strong>' +
+                '</div>' +
+
+                '<div class="info-line">' +
+                'المبلغ: ' +
+                '<strong>' +
+                escapeHtml(data.amount || cat) +
+                ' ريال</strong>' +
+                '</div>' +
+
+                '<div class="info-line">' +
+                'المودع: ' +
+                '<strong>' +
+                escapeHtml(data.senderName || '') +
+                '</strong>' +
+                '</div>' +
+
+                '<div class="info-line">' +
+                'الكرت:' +
+                '</div>' +
+
+                '<span class="pin-code" id="cardCodeText">' +
+                escapeHtml(data.card) +
+                '</span>' +
+
+                dateInfo +
+
+                '<button ' +
+                'type="button" ' +
+                'class="copy-btn" ' +
+                'onclick="copyCard()">' +
+                'نسخ الكرت' +
+                '</button>';
+
+        }
+
+        else {
+
+            resultDiv.className =
+                'result-box error';
+
+            resultDiv.innerHTML =
+                escapeHtml(
+                    data.message ||
+                    'تعذر تنفيذ الطلب.'
+                );
+        }
+
+    })
+
+    .catch(function(error) {
+
+        setButtonsDisabled(false);
+
+        resultDiv.className =
+            'result-box error';
+
+        resultDiv.innerHTML =
+            'حدث خطأ في الاتصال بالسيرفر. يرجى المحاولة مرة أخرى.';
+
+    });
+}
+
+
+/* =====================================================
+   الاستعلام عن عملية إيداع
+   ===================================================== */
+
+function checkLastCard() {
+
+    var ref =
+        document.getElementById('refNumber').value.trim();
+
+    var resultDiv =
+        document.getElementById('result');
+
+
+    if (!ref) {
+
+        alert(
+            'يرجى إدخال رقم عملية الإيداع للاستعلام.'
+        );
+
+        return;
+    }
+
+
+    resultDiv.style.display = 'block';
+
+    resultDiv.className =
+        'result-box';
+
+    resultDiv.innerHTML =
+        'جاري البحث عن عملية الإيداع...';
+
+    setButtonsDisabled(true);
+
+
+    fetch(webAppUrl, {
+
+        method: 'POST',
+
+        headers: {
+            'Content-Type':
+                'application/x-www-form-urlencoded'
+        },
+
+        body:
+            'refNumber=' +
+            encodeURIComponent(ref) +
+            '&action=check'
+
+    })
+
+    .then(function(response) {
+
+        return response.json();
+
+    })
+
+    .then(function(data) {
+
+        setButtonsDisabled(false);
+
+
+        /* =============================================
+           عملية موجودة
+           ============================================= */
+
+        if (data.success) {
+
+
+            /* =========================================
+               العملية موجودة ولم يُستخدم منها كرت
+               ========================================= */
+
+            if (data.status === 'NEW') {
+
+                resultDiv.className =
+                    'result-box success';
+
+                resultDiv.innerHTML =
+
+                    '<div class="info-line">' +
+                    '<strong>تم العثور على عملية الإيداع.</strong>' +
+                    '</div>' +
+
+                    '<div class="info-line">' +
+                    'رقم العملية: ' +
+                    '<strong>' +
+                    escapeHtml(data.operation || ref) +
+                    '</strong>' +
+                    '</div>' +
+
+                    '<div class="info-line">' +
+                    'المبلغ: ' +
+                    '<strong>' +
+                    escapeHtml(data.amount || '') +
+                    ' ريال</strong>' +
+                    '</div>' +
+
+                    '<div class="info-line">' +
+                    'المودع: ' +
+                    '<strong>' +
+                    escapeHtml(data.senderName || '') +
+                    '</strong>' +
+                    '</div>' +
+
+                    '<div class="info-line">' +
+                    '<strong>' +
+                    'هذه العملية لم تُستخدم لشراء كرت حتى الآن.' +
+                    '</strong>' +
+                    '</div>';
+
+                return;
+            }
+
+
+            /* =========================================
+               العملية مستخدمة وتم تسليم الكرت
+               ========================================= */
+
+            if (
+                data.status === 'USED' &&
+                data.card
+            ) {
+
+                var dateInfo =
+                    data.date
+                        ? '<div class="purchase-date">' +
+                          'تاريخ الاستلام: ' +
+                          escapeHtml(data.date) +
+                          '</div>'
+                        : '';
+
+
+                resultDiv.className =
+                    'result-box success';
+
+
+                resultDiv.innerHTML =
+
+                    '<div class="info-line">' +
+                    '<strong>تم العثور على الكرت المرتبط بعملية الإيداع.</strong>' +
+                    '</div>' +
+
+                    '<div class="info-line">' +
+                    'رقم العملية: ' +
+                    '<strong>' +
+                    escapeHtml(data.operation || ref) +
+                    '</strong>' +
+                    '</div>' +
+
+                    '<div class="info-line">' +
+                    'المبلغ: ' +
+                    '<strong>' +
+                    escapeHtml(data.amount || '') +
+                    ' ريال</strong>' +
+                    '</div>' +
+
+                    '<div class="info-line">' +
+                    'المودع: ' +
+                    '<strong>' +
+                    escapeHtml(data.senderName || '') +
+                    '</strong>' +
+                    '</div>' +
+
+                    '<div class="info-line">' +
+                    'الكرت:' +
+                    '</div>' +
+
+                    '<span class="pin-code" id="cardCodeText">' +
+                    escapeHtml(data.card) +
+                    '</span>' +
+
+                    dateInfo +
+
+                    '<button ' +
+                    'type="button" ' +
+                    'class="copy-btn" ' +
+                    'onclick="copyCard()">' +
+                    'نسخ الكرت' +
+                    '</button>';
+
+                return;
+            }
+
+
+            /* =========================================
+               حالة غير معروفة
+               ========================================= */
+
+            resultDiv.className =
+                'result-box error';
+
+            resultDiv.innerHTML =
+                escapeHtml(
+                    data.message ||
+                    'تعذر معرفة حالة عملية الإيداع.'
+                );
+
+        }
+
+
+        /* =============================================
+           العملية غير موجودة
+           ============================================= */
+
+        else {
+
+            resultDiv.className =
+                'result-box error';
+
+            resultDiv.innerHTML =
+                escapeHtml(
+                    data.message ||
+                    'لم نجد عملية إيداع بهذا الرقم.'
+                );
+        }
+
+    })
+
+    .catch(function(error) {
+
+        setButtonsDisabled(false);
+
+        resultDiv.className =
+            'result-box error';
+
+        resultDiv.innerHTML =
+            'حدث خطأ في الاتصال بالسيرفر. يرجى المحاولة مرة أخرى.';
+
+    });
+}
+
+
+/* =====================================================
+   تعطيل / تفعيل الأزرار
+   ===================================================== */
+
+function setButtonsDisabled(disabled) {
+
+    document.getElementById('submitBtn').disabled =
+        disabled;
+
+    document.getElementById('checkBtn').disabled =
+        disabled;
+}
+
+
+/* =====================================================
+   نسخ الكرت
+   ===================================================== */
+
+function copyCard() {
+
+    var codeElement =
+        document.getElementById('cardCodeText');
+
+
+    if (!codeElement) {
+        return;
+    }
+
+
+    var codeText =
+        codeElement.innerText;
+
+
+    navigator.clipboard.writeText(codeText).then(function() {
+
+        alert(
+            'تم نسخ الكرت بنجاح: ' +
+            codeText
+        );
+
+    }, function(err) {
+
+        alert(
+            'فشل النسخ تلقائياً، يمكنك نسخه يدوياً.'
+        );
+
+    });
+}
+
+
+/* =====================================================
+   حماية عرض البيانات القادمة من السيرفر
+   ===================================================== */
+
+function escapeHtml(value) {
+
+    return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
+</script>
+
+</body>
+</html>
